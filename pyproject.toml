@@ -143,6 +143,14 @@ log_level = "INFO"
 allow-direct-references = true
 
 [tool.uv]
+# Cap playwright/patchright below 1.53 because BrowserProfile still passes the
+# `devtools=` kwarg to BrowserType.launch(), which was removed in playwright-python 1.53.
+# This only constrains resolution for local/dev setup; it does not change the published
+# `project.dependencies` contract (which remains `>=1.52.0` / `>=1.52.4`).
+constraint-dependencies = [
+    "playwright<1.53",
+    "patchright<1.53",
+]
 dev-dependencies = [
     "ruff>=0.11.2",
     "tokencost>=0.1.16",
